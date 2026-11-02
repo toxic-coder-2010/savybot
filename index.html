@@ -1,12 +1,134 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=https://discord.com/oauth2/authorize?client_id=1466461234101747833&scope=bot%20applications.commands&permissions=8" />
-  <link rel="canonical" href="https://discord.com/oauth2/authorize?client_id=1466461234101747833&scope=bot%20applications.commands&permissions=8" />
-  <title>Redirecting...</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading...</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #020817, #061b3a, #003b75);
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.loader-container {
+    text-align: center;
+    width: 85%;
+    max-width: 400px;
+}
+
+.logo {
+    font-size: 34px;
+    font-weight: bold;
+    color: #42a5ff;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px #008cff;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #a9d7ff;
+    margin-bottom: 35px;
+}
+
+.spinner {
+    width: 75px;
+    height: 75px;
+    border: 5px solid rgba(255,255,255,0.12);
+    border-top: 5px solid #29a6ff;
+    border-right: 5px solid #007bff;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 20px #008cff;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.progress-box {
+    height: 7px;
+    background: #102d50;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #007bff, #56c8ff);
+    box-shadow: 0 0 15px #008cff;
+    animation: load 5s linear forwards;
+}
+
+@keyframes load {
+    to { width: 100%; }
+}
+
+.status {
+    font-size: 13px;
+    color: #8fcaff;
+    letter-spacing: 1px;
+}
+
+</style>
 </head>
+
 <body>
-  <p>Redirecting to <a href="https://discord.com/oauth2/authorize?client_id=1466461234101747833&scope=bot%20applications.commands&permissions=8">Discord Bot Invite</a></p>
+
+<div class="loader-container">
+    <div class="logo">SAVY</div>
+    <div class="subtitle">Preparing your experience...</div>
+
+    <div class="spinner"></div>
+
+    <div class="progress-box">
+        <div class="progress"></div>
+    </div>
+
+    <div class="status" id="status">Initializing... 0%</div>
+</div>
+
+<script>
+const destination = "http://78.154.103.24:11384/";
+const duration = 5000;
+const start = Date.now();
+
+const status = document.getElementById("status");
+
+const interval = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const percent = Math.min(
+        Math.floor((elapsed / duration) * 100), 100
+    );
+
+    status.textContent = "Loading... " + percent + "%";
+
+    if (percent >= 100) {
+        clearInterval(interval);
+        status.textContent = "Redirecting...";
+        window.location.replace(destination);
+    }
+}, 50);
+</script>
+
 </body>
 </html>
