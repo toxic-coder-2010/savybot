@@ -1,134 +1,354 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Loading...</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVY — Redirecting to Mainsite...</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <!-- Discord & Open Graph Embed Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SAVY">
+  <meta property="og:title" content="SAVY">
+  <meta property="og:description" content="⚡ Next-Gen Discord Bot & Security Suite:
+• 🛡️ Anti-Nuke Shield (5s role/channel & 7s kick/ban protection)
+• 🚫 Anti-External Apps (Blocks user-installed apps with 12h timeout)
+• 🍯 Honeypot Trap Channel (Instant spambot softban & live catches)
+• ⚡ Anti-Spam & Anti-Flood Shield
+• 🎧 24/7 Sunflower Web Music Player
+• 🎫 Dynamic Tickets & Multi-Category Application Panels
+• 🌐 Blue Transparent Glassmorphism Web Dashboard">
+  <meta property="og:image" content="http://78.154.103.24:11384/logo.png">
+  <meta property="og:url" content="http://78.154.103.24:11384">
+  <meta name="theme-color" content="#38bdf8">
 
-body {
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #020817, #061b3a, #003b75);
-    font-family: Arial, sans-serif;
-    color: white;
-    overflow: hidden;
-}
+  <!-- Twitter Card Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@SAVY">
+  <meta name="twitter:title" content="SAVY">
+  <meta name="twitter:description" content="⚡ Advanced Discord Protection, Anti-Nuke Shield, Anti-External Apps (12h Timeout), Honeypot Traps & Transparent Web Dashboard.">
+  <meta name="twitter:image" content="http://78.154.103.24:11384/logo.png">
 
-.loader-container {
-    text-align: center;
-    width: 85%;
-    max-width: 400px;
-}
+  <!-- Meta Refresh Fallback (Redirects after 2 seconds) -->
+  <meta http-equiv="refresh" content="2; url=http://78.154.103.24:11384">
 
-.logo {
-    font-size: 34px;
-    font-weight: bold;
-    color: #42a5ff;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-    text-shadow: 0 0 20px #008cff;
-}
+  <link rel="icon" type="image/png" href="http://78.154.103.24:11384/logo.png">
 
-.subtitle {
-    font-size: 14px;
-    color: #a9d7ff;
-    margin-bottom: 35px;
-}
-
-.spinner {
-    width: 75px;
-    height: 75px;
-    border: 5px solid rgba(255,255,255,0.12);
-    border-top: 5px solid #29a6ff;
-    border-right: 5px solid #007bff;
-    border-radius: 50%;
-    margin: 0 auto 30px;
-    animation: spin 1s linear infinite;
-    box-shadow: 0 0 20px #008cff;
-}
-
-@keyframes spin {
-    100% {
-        transform: rotate(360deg);
+  <style>
+    :root {
+      --bg-dark: #050814;
+      --accent-cyan: #38bdf8;
+      --accent-blue: #2563eb;
+      --accent-glow: rgba(56, 189, 248, 0.45);
+      --card-bg: rgba(10, 20, 42, 0.65);
+      --card-border: rgba(56, 189, 248, 0.28);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
     }
-}
 
-.progress-box {
-    height: 7px;
-    background: #102d50;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 18px;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
 
-.progress {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #007bff, #56c8ff);
-    box-shadow: 0 0 15px #008cff;
-    animation: load 5s linear forwards;
-}
+    body {
+      background: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.08) 0%, transparent 40%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
 
-@keyframes load {
-    to { width: 100%; }
-}
+    /* Ambient cyber grid line decoration */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
 
-.status {
-    font-size: 13px;
-    color: #8fcaff;
-    letter-spacing: 1px;
-}
+    .redirect-card {
+      position: relative;
+      background: var(--card-bg);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 44px 36px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.18);
+      animation: fadeInScale 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 2;
+    }
 
-</style>
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Buffering ring & Logo wrapper */
+    .logo-container {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Outer glowing buffering ring */
+    .buffer-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(56, 189, 248, 0.15);
+      border-top-color: var(--accent-cyan);
+      border-right-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 0 25px var(--accent-glow);
+      animation: spinRing 1.1s linear infinite;
+    }
+
+    /* Inner reverse pulse ring */
+    .buffer-ring-inner {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed rgba(37, 99, 235, 0.35);
+      animation: spinRingRev 3.5s linear infinite;
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes spinRingRev {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .logo-img {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+      animation: logoPulse 2s ease-in-out infinite;
+      z-index: 2;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.6));
+      }
+      50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.9));
+      }
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    /* Status text with animated dots */
+    .status-box {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+
+    .spinner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #60a5fa);
+      border-radius: 9999px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.8);
+      animation: loadProgress 1.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      50% { width: 68%; }
+      100% { width: 100%; }
+    }
+
+    /* Manual link */
+    .manual-link {
+      display: inline-block;
+      font-size: 12.5px;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .manual-link:hover {
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      text-decoration: underline;
+    }
+
+    .badge-features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 9999px;
+      padding: 3px 9px;
+      letter-spacing: 0.3px;
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="loader-container">
-    <div class="logo">SAVY</div>
-    <div class="subtitle">Preparing your experience...</div>
-
-    <div class="spinner"></div>
-
-    <div class="progress-box">
-        <div class="progress"></div>
+  <div class="redirect-card">
+    <!-- Animated Buffering Rings and Logo -->
+    <div class="logo-container">
+      <div class="buffer-ring-inner"></div>
+      <div class="buffer-ring"></div>
+      <!-- Logo image with automatic fallback -->
+      <img src="http://78.154.103.24:11384/logo.png"
+           alt="SAVY Logo"
+           class="logo-img"
+           onerror="this.onerror=null; this.src='logo.png';">
     </div>
 
-    <div class="status" id="status">Initializing... 0%</div>
-</div>
+    <!-- Title & Subtitle -->
+    <h1>SAVY</h1>
+    <div class="tagline">Next-Generation Discord Security, Automation & Web Dashboard</div>
 
-<script>
-const destination = "http://78.154.103.24:11384/";
-const duration = 5000;
-const start = Date.now();
+    <!-- Buffering Status Display -->
+    <div class="status-box">
+      <span class="spinner-dot"></span>
+      <span id="statusText">Buffering secure connection...</span>
+    </div>
 
-const status = document.getElementById("status");
+    <!-- Loading Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-bar"></div>
+    </div>
 
-const interval = setInterval(() => {
-    const elapsed = Date.now() - start;
-    const percent = Math.min(
-        Math.floor((elapsed / duration) * 100), 100
-    );
+    <!-- Fallback Manual Button -->
+    <div>
+      <a href="http://78.154.103.24:11384" id="targetLink" class="manual-link">
+        Click here if not redirected automatically within 3 seconds &rarr;
+      </a>
+    </div>
 
-    status.textContent = "Loading... " + percent + "%";
+    <!-- Feature Highlights -->
+    <div class="badge-features">
+      <span class="pill">🛡️ Anti-Nuke (5s)</span>
+      <span class="pill">🚫 Anti-External Apps</span>
+      <span class="pill">🍯 Honeypot</span>
+      <span class="pill">⚡ Anti-Spam</span>
+      <span class="pill">🎧 24/7 Music</span>
+      <span class="pill">🎫 Tickets</span>
+    </div>
+  </div>
 
-    if (percent >= 100) {
-        clearInterval(interval);
-        status.textContent = "Redirecting...";
-        window.location.replace(destination);
-    }
-}, 50);
-</script>
+  <script>
+    // Configurable Mainsite Target URL
+    const TARGET_URL = "http://78.154.103.24:11384";
 
+    const statusEl = document.getElementById("statusText");
+    const linkEl = document.getElementById("targetLink");
+    if (linkEl) linkEl.href = TARGET_URL;
+
+    // Fluid stage-based status messages
+    setTimeout(() => {
+      if (statusEl) statusEl.textContent = "Verifying security handshake...";
+    }, 600);
+
+    setTimeout(() => {
+      if (statusEl) statusEl.textContent = "Redirecting to SAVY Mainsite...";
+    }, 1300);
+
+    // Fast, clean redirect execution
+    setTimeout(() => {
+      window.location.replace(TARGET_URL);
+    }, 1800);
+  </script>
 </body>
 </html>
